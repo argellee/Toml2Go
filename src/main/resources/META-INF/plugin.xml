@@ -1,0 +1,40 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>com.argel.Toml2Go</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>Toml2Go</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://www.argel.com">argel</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+        An IDEA plugin for Toml configuration files, supporting mutual jumps between Toml configurations and Go code references to enhance development efficiency.
+    ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.go</depends>
+    <depends>org.jetbrains.plugins.go</depends>
+    <depends>org.toml.lang</depends>
+
+    <!-- Extension points defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- 注册正向引用贡献者（Go代码到TOML配置） -->
+        <psi.referenceContributor implementation="com.argel.toml2go.contributor.TomlGoReferenceContributor"/>
+        <!-- 注册反向引用贡献者（TOML配置到Go代码） -->
+        <psi.referenceContributor implementation="com.argel.toml2go.contributor.TomlGoReverseReferenceContributor"/>
+
+        <lang.elementManipulator implementationClass="com.argel.toml2go.manipulator.TomlKeyManipulator" forClass="org.toml.lang.psi.TomlKey" />
+
+        <!-- 注册GotoDeclarationHandler以支持多目标导航 -->
+        <gotoDeclarationHandler implementation="com.argel.toml2go.handler.TomlGoGotoDeclarationHandler"/>
+    </extensions>
+</idea-plugin>
