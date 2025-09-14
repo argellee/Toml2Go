@@ -30,6 +30,8 @@ dependencies {
         bundledPlugin("org.jetbrains.plugins.go")
         plugin("org.toml.lang:252.23892.464")
 
+        // 添加 Plugin Verifier 依赖
+        pluginVerifier()
     }
 
     // Kotlin 标准库
@@ -53,6 +55,12 @@ intellijPlatform {
         changeNotes = """
             Initial version
         """.trimIndent()
+    }
+
+    pluginVerification {
+        ides {
+            ide("GO", "2025.2")
+        }
     }
 }
 
